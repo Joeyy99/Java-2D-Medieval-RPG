@@ -1,6 +1,7 @@
 package com.khomsi.game.entity.player;
 
 import com.khomsi.game.entity.Entity;
+import com.khomsi.game.inventory.InventoryOrganizer;
 import com.khomsi.game.main.GameManager;
 import com.khomsi.game.main.tools.KeyHandler;
 import com.khomsi.game.objects.equipment.MetalShieldObject;
@@ -660,14 +661,9 @@ public class Player extends Entity {
     }
 
     public int searchItemInventory(String itemName) {
-        int itemIndex = 999;
-        for (int i = 0; i < inventory.size(); i++) {
-            if (inventory.get(i).name.equals(itemName)) {
-                itemIndex = i;
-                break;
-            }
-        }
-        return itemIndex;
+        //Uses the project's LinearSearch. The game expects 999 when the item is not found
+        int itemIndex = InventoryOrganizer.indexOfName(inventory, itemName);
+        return itemIndex == -1 ? 999 : itemIndex;
     }
 
     public boolean canObtainItem(Entity item) {

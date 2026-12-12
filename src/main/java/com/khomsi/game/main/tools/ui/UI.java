@@ -1,6 +1,7 @@
 package com.khomsi.game.main.tools.ui;
 
 import com.khomsi.game.entity.Entity;
+import com.khomsi.game.inventory.InventoryOrganizer;
 import com.khomsi.game.main.GameManager;
 import com.khomsi.game.objects.interact.CoinBObject;
 
@@ -82,6 +83,7 @@ public class UI {
         if (gameManager.gameState == GameManager.CHARACTER_STATE) {
             drawCharacterScreen();
             drawInventory(gameManager.player, true);
+            drawInventoryTools();
         }
         //Option state
         if (gameManager.gameState == GameManager.OPTION_STATE) {
@@ -686,6 +688,29 @@ public class UI {
                 }
             }
         }
+    }
+
+    /** Small window under the inventory with the sort/search keys and the result of the last action. */
+    private void drawInventoryTools() {
+        InventoryOrganizer organizer = gameManager.keyHandler.inventoryOrganizer;
+        int x = GameManager.TILE_SIZE * 12;
+        int y = (int) (GameManager.TILE_SIZE * 9.4);
+        int width = GameManager.TILE_SIZE * 6;
+        int height = (int) (GameManager.TILE_SIZE * 2.45);
+        drawSubWindow(x, y, width, height);
+
+        graphics2D.setColor(Color.WHITE);
+        graphics2D.setFont(graphics2D.getFont().deriveFont(17F));
+        int textX = x + 18;
+        int textY = y + 30;
+        final int lineHeight = 24;
+        graphics2D.drawString("N name  V price  C amount", textX, textY);
+        textY += lineHeight;
+        graphics2D.drawString("T algo: " + organizer.getSelectedAlgorithmName(), textX, textY);
+        textY += lineHeight;
+        graphics2D.drawString("F find Key  B compare all", textX, textY);
+        textY += lineHeight;
+        graphics2D.drawString(organizer.getStatus(), textX, textY);
     }
 
     private void drawCharacterScreen() {
