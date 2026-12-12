@@ -1,6 +1,9 @@
 package com.khomsi.game.main.tools;
 
+import com.khomsi.game.inventory.InventoryOrganizer;
+import com.khomsi.game.inventory.InventorySortKey;
 import com.khomsi.game.main.GameManager;
+import com.khomsi.game.objects.interact.KeyObject;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
@@ -12,6 +15,8 @@ public class KeyHandler implements KeyListener {
     //Debug
     public boolean debugMode = false;
     public boolean godMode = false;
+    //Sorting and searching tools of the inventory screen
+    public final InventoryOrganizer inventoryOrganizer = new InventoryOrganizer();
 
     public KeyHandler(GameManager gameManager) {
         this.gameManager = gameManager;
@@ -330,7 +335,36 @@ public class KeyHandler implements KeyListener {
         if (code == KeyEvent.VK_ENTER) {
             gameManager.player.selectItem();
         }
+        inventoryTools(code);
         playerInventory(code);
+    }
+
+    /**
+     * Extra keys of the inventory screen that use the project's sorting and searching algorithms:
+     * N/V/C sort by name/price/amount, T changes the sorting algorithm,
+     * F finds the Key, B compares all sorting algorithms (result is printed in the console).
+     */
+    private void inventoryTools(int code) {
+        InventoryOrganizer organizer = inventoryOrganizer;
+        switch (code) {
+            case KeyEvent.VK_N -> organizer.sort(gameManager.player.inventory, InventorySortKey.NAME);
+            case KeyEvent.VK_V -> organizer.sort(gameManager.player.inventory, InventorySortKey.PRICE);
+            case KeyEvent.VK_C -> organizer.sort(gameManager.player.inventory, InventorySortKey.AMOUNT);
+            case KeyEvent.VK_T -> organizer.selectNextAlgorithm();
+            case KeyEvent.VK_B -> organizer.compareAll(gameManager.player.inventory);
+            case KeyEvent.VK_F -> {
+                int index = organizer.find(gameManager.player.inventory, KeyObject.OBJ_NAME);
+                //The inventory screen shows 5 columns x 4 rows = 20 slots
+                if (index >= 0 && index < 20) {
+                    gameManager.ui.playerSlotCol = index % 5;
+                    gameManager.ui.playerSlotRow = index / 5;
+                    gameManager.playSE(12);
+                }
+            }
+            default -> {
+                //other keys are handled elsewhere
+            }
+        }
     }
 
     private void playerInventory(int code) {
