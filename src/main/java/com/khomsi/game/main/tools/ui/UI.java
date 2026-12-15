@@ -2,6 +2,7 @@ package com.khomsi.game.main.tools.ui;
 
 import com.khomsi.game.entity.Entity;
 import com.khomsi.game.inventory.InventoryOrganizer;
+import com.khomsi.game.leaderboard.LeaderboardRenderer;
 import com.khomsi.game.main.GameManager;
 import com.khomsi.game.objects.interact.CoinBObject;
 
@@ -345,6 +346,11 @@ public class UI {
         gameManager.enManagement.lightning.resetDay();
         graphics2D.setColor(new Color(0, 0, 0.1F));
         graphics2D.fillRect(0, 0, GameManager.SCREEN_WIDTH, GameManager.SCREEN_HEIGHT);
+        //First the leaderboard, then (after Enter) the Retry/Quit menu
+        if (gameManager.leaderboard.isVisible()) {
+            LeaderboardRenderer.draw(graphics2D, gameManager.leaderboard.getView());
+            return;
+        }
         int x;
         int y;
         String text;
@@ -393,6 +399,9 @@ public class UI {
             updateFilterAlfa();
         } else {
             counter = 0;
+            //Save this run in the leaderboard before showing the Game Over screen
+            gameManager.leaderboard.recordRun(gameManager.scoreTracker, gameManager.player.level,
+                    gameManager.player.coin, gameManager.playTime.getSeconds());
             gameManager.gameState = GameManager.GAME_OVER_STATE;
             gameManager.player.getImage();
         }
