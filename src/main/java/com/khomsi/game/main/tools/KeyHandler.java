@@ -135,6 +135,11 @@ public class KeyHandler implements KeyListener {
     }
 
     private void gameOverState(int code) {
+        //While the leaderboard is visible only its own keys work
+        if (gameManager.leaderboard.isVisible()) {
+            leaderboardKeys(code);
+            return;
+        }
         if (code == KeyEvent.VK_W || code == KeyEvent.VK_UP) {
             gameManager.ui.commandNum--;
             if (gameManager.ui.commandNum < 0) {
@@ -337,6 +342,17 @@ public class KeyHandler implements KeyListener {
         }
         inventoryTools(code);
         playerInventory(code);
+    }
+
+    /** Leaderboard keys: T changes the sorting algorithm, Enter or Space continues to the Game Over menu. */
+    private void leaderboardKeys(int code) {
+        if (code == KeyEvent.VK_T) {
+            gameManager.leaderboard.selectNextAlgorithm();
+            gameManager.playSE(12);
+        } else if (code == KeyEvent.VK_ENTER || code == KeyEvent.VK_SPACE) {
+            gameManager.leaderboard.hide();
+            gameManager.playSE(12);
+        }
     }
 
     /**
