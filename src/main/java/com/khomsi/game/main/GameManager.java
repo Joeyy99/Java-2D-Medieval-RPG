@@ -8,6 +8,7 @@ import com.khomsi.game.data.SaveLoad;
 import com.khomsi.game.entity.Entity;
 import com.khomsi.game.entity.player.Player;
 import com.khomsi.game.enviroment.EnvironmentManagement;
+import com.khomsi.game.leaderboard.Leaderboard;
 import com.khomsi.game.leaderboard.ScoreTracker;
 import com.khomsi.game.main.logic.CheckCollision;
 import com.khomsi.game.main.logic.CutSceneManager;
@@ -82,6 +83,8 @@ public class GameManager extends JPanel implements Runnable {
     public Map map = new Map(this);
     //Counts kills and tiles walked to calculate the score of the current run
     public ScoreTracker scoreTracker = new ScoreTracker();
+    //Ranking shown when the player dies (sorted and searched with the project's algorithms)
+    public Leaderboard leaderboard = new Leaderboard();
     //ENTITY AND OBJECTS
     //TODO extend the massive, when you'll have more objects
     public Entity[][] object = new Entity[maxMap][40];
