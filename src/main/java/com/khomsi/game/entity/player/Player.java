@@ -382,6 +382,9 @@ public class Player extends Entity {
                     case "right" -> worldX += speed;
                 }
                 spriteMovement();
+                //Leaderboard score: counts a point-giving step every time the player enters a new tile
+                gameManager.scoreTracker.onPlayerMoved((worldX + solidArea.x) / GameManager.TILE_SIZE,
+                        (worldY + solidArea.y) / GameManager.TILE_SIZE);
             }
             //To prevent sword swing when interact with events by enter press
             if (keyHandler.isEnterPressed && !attackCanceled) {
@@ -535,6 +538,8 @@ public class Player extends Entity {
                     gameManager.ui.addMessage("Xp + " + gameManager.mobs[gameManager.currentMap][monsterIndex].xp);
                     xp += gameManager.mobs[gameManager.currentMap][monsterIndex].xp;
                     checkLevelUp();
+                    //Leaderboard score: every kill gives points
+                    gameManager.scoreTracker.addKill();
                 }
             }
         }
