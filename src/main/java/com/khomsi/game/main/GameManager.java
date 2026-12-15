@@ -8,6 +8,7 @@ import com.khomsi.game.data.SaveLoad;
 import com.khomsi.game.entity.Entity;
 import com.khomsi.game.entity.player.Player;
 import com.khomsi.game.enviroment.EnvironmentManagement;
+import com.khomsi.game.leaderboard.ScoreTracker;
 import com.khomsi.game.main.logic.CheckCollision;
 import com.khomsi.game.main.logic.CutSceneManager;
 import com.khomsi.game.main.logic.EntityGenerator;
@@ -79,6 +80,8 @@ public class GameManager extends JPanel implements Runnable {
     public EnvironmentManagement enManagement = new EnvironmentManagement(this);
     public CutSceneManager cutSceneManager = new CutSceneManager(this);
     public Map map = new Map(this);
+    //Counts kills and tiles walked to calculate the score of the current run
+    public ScoreTracker scoreTracker = new ScoreTracker();
     //ENTITY AND OBJECTS
     //TODO extend the massive, when you'll have more objects
     public Entity[][] object = new Entity[maxMap][40];
@@ -188,6 +191,8 @@ public class GameManager extends JPanel implements Runnable {
             placeObjects.setInteractiveTiles();
             enManagement.lightning.resetDay();
         }
+        //A new run starts: kills and steps count from zero again
+        scoreTracker.reset(playTime.getSeconds());
     }
 
     private void restoreGameFromFile(File file) {
@@ -409,6 +414,9 @@ public class GameManager extends JPanel implements Runnable {
             int x = 10;
             int y = 370;
             int lineHeight = 20;
+            //Live score of the current run (leaderboard)
+            graphics2D.drawString("Score: " + scoreTracker.calculateScore(player.level, player.coin)
+                    + " (kills " + scoreTracker.getKills() + ", tiles " + scoreTracker.getTilesWalked() + ")", x, y - lineHeight);
             g2d.drawString("Play Time: " + formatDuration(playTime), x, y);
             y += lineHeight;
             graphics2D.drawString("World_X: " + player.worldX, x, y);
@@ -531,6 +539,7 @@ public class GameManager extends JPanel implements Runnable {
     public void resetTimer() {
         playTime = Duration.ZERO;
         gameTimer = Duration.ZERO;
+        scoreTracker.reset(0);
     }
 
     public Duration getGameTimer() {
