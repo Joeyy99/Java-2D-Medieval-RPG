@@ -11,6 +11,11 @@ Central University of Ecuador · Faculty of Engineering and Applied Sciences · 
 
 Console application in Java 21 (Maven + JUnit 5) that implements and evaluates complexity, iteration and recursion, and sorting algorithms, featuring a benchmark module that generates tables and charts.
 
+java -cp "target\classes;lib\flatlaf-3.1.1.jar" com.khomsi.game.GameApplication
+
+mvn clean compile
+
+mvn clean test
 # Tiny Adventure(Java 2D RPG)
 <img width="717" alt="Снимок экрана 2023-09-15 192637" src="https://github.com/SEM24/Java-2D-Medieval-RPG/assets/71443826/25bb4237-e6cc-47e9-828d-545e8ab42b3d">
 <img width="718" alt="Снимок экрана 2023-09-15 192744" src="https://github.com/SEM24/Java-2D-Medieval-RPG/assets/71443826/9bea618a-59e3-4226-82bf-a27c589685fe">
