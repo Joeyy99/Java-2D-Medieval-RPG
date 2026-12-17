@@ -39,3 +39,7 @@ When I attended IT courses, I was highly motivated to complete tasks with not ju
 One day, we received our homework assignment, which involved creating an RPG game in Java console. 
 This sparked an idea in my mind: could I develop the same game but with a user interface (UI) instead of just a console interface? 
 Since then, it has been one year of development, and I am still making progress.
+
+
+mvn clean test
+java -cp "target\classes;lib\flatlaf-3.1.1.jar" com.khomsi.game.GameApplication
